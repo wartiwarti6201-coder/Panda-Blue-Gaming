@@ -13,6 +13,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: "lancarml---optimasi-performa-&-ram-mobile-legends"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,7 +25,7 @@ jobs:
       - run: npx vite build --base=./
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: "lancarml---optimasi-performa-&-ram-mobile-legends/dist"
   deploy:
     environment:
       name: github-pages
